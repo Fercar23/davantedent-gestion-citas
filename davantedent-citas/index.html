@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>DavanteDent - Gestión de Citas</title>
+
+    <!-- Enlace al archivo CSS externo -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- ================= CABECERA ================= -->
+    <header class="header">
+    <div class="logo-container">
+        <img src="img/logo-davantedent.svg" alt="DavanteDent - Clínica Dental">
+    </div>
+    <p>Gestión diaria de citas de la clínica</p>
+    </header>
+
+
+    <!-- ================= FORMULARIO DE CITAS ================= -->
+    <main>
+        <section class="form-card">
+                <h2>Formulario de Citas</h2>
+                 <form id="formCita" class="form-grid">
+
+
+
+                <!-- Campo oculto para almacenar el ID único de la cita -->
+                <input type="hidden" id="idCita">
+
+                <!-- ===== FECHA DE LA CITA ===== -->
+                <fieldset>
+                    <legend>Fecha de la cita</legend>
+
+               <!-- Calendario -->
+               <label>Fecha:
+               <input type="date" id="fechaCita">
+               </label>
+
+    <!-- Horarios disponibles -->
+              <label>Hora disponible:
+                  <select id="horaCita">
+                     <option value="">Seleccione una hora</option>
+               </select>
+             </label>
+                </fieldset>
+
+
+                <!-- ===== DATOS DEL PACIENTE ===== -->
+                <fieldset>
+                    <legend>Datos del paciente</legend>
+
+                    <label>Nombre:
+                        <input type="text" id="nombre">
+                    </label>
+
+                    <label>Apellidos:
+                        <input type="text" id="apellidos">
+                    </label>
+
+                    <label>DNI:
+                        <input type="text" id="dni">
+                    </label>
+
+                    <label>Teléfono:
+                        <input type="text" id="telefono">
+                    </label>
+
+                    <label>Fecha de nacimiento:
+                        <input type="date" id="fechaNacimiento">
+                    </label>
+                </fieldset>
+
+                <!-- ===== OBSERVACIONES ===== -->
+                <fieldset>
+                    <legend>Observaciones</legend>
+
+                    <textarea id="observaciones" rows="4"></textarea>
+                </fieldset>
+
+                <!-- ===== BOTONES ===== -->
+                <div class="botones">
+                    <!-- Botón para guardar una nueva cita -->
+                    <button type="submit" id="btnGuardar">Guardar cita</button>
+
+                    <!-- Botón para actualizar una cita existente -->
+                    <button type="button" id="btnActualizar" disabled>
+                        Actualizar cita
+                    </button>
+                </div>
+
+                <!-- Contenedor para mensajes de error -->
+                <p id="mensajesError"></p>
+            </form>
+        </section>
+
+        <!-- ================= TABLA DE CITAS ================= -->
+        <section>
+            <h2>Listado de Citas</h2>
+
+            <table id="tablaCitas" border="1">
+                <thead>
+                    <tr>
+                        <th>Orden</th>
+                        <th>Fecha</th>
+                        <th>Paciente</th>
+                        <th>Teléfono</th>
+                        <th>Observaciones</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="cuerpoTabla">
+                    <!-- 
+                        Esta fila se mostrará cuando no haya citas.
+                        Debe eliminarse automáticamente al crear la primera cita.
+                    -->
+                    <tr id="filaVacia">
+                        <td colspan="6">Dato vacío</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- ================= PIE DE PÁGINA ================= -->
+    <footer>
+        <p>DavanteDent · Clínica Dental</p>
+        <p>Teléfono: 900 123 456 · Email: contacto@davantedent.es</p>
+    </footer>
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>

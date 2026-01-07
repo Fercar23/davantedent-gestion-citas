@@ -1,0 +1,348 @@
+/************************************************************
+ DAVANTEDENT
+
+ ************************************************************/
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fuente y fondo general */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f9fb;
+    color: #333;
+    position: relative;
+}
+
+/* Camada de fundo com logo */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("../img/logo-davantedent.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 450px;
+
+    opacity: 0.10;
+    z-index: -1;
+}
+
+
+
+/************************************************************
+ * ANIMACIÓN DE ENTRADA
+ ************************************************************/
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/************************************************************
+ * CABECERA
+ ************************************************************/
+header {
+    background: linear-gradient(135deg, #1ba6a6, #0f7c7c);
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin-top: 5px;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/************************************************************
+ * LOGO DAVANTEDENT
+ ************************************************************/
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.logo-container img {
+    height: 55px;
+}
+
+
+/************************************************************
+ * CONTENIDO PRINCIPAL
+ ************************************************************/
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/************************************************************
+ * SECCIONES
+ ************************************************************/
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    animation: fadeIn 1.2s ease;
+}
+
+section h2 {
+    margin-bottom: 20px;
+    color: #0f7c7c;
+    border-bottom: 2px solid #e0f0f0;
+    padding-bottom: 10px;
+}
+
+/************************************************************
+ * FORMULARIO
+ ************************************************************/
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+fieldset {
+    border: 1px solid #d6eeee;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+legend {
+    font-weight: bold;
+    color: #0f7c7c;
+    padding: 0 8px;
+}
+
+/* Campos del formulario */
+label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+input,
+textarea {
+    margin-top: 5px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+/* Efecto focus */
+input:focus,
+textarea:focus {
+    border-color: #1ba6a6;
+    box-shadow: 0 0 6px rgba(27, 166, 166, 0.4);
+    outline: none;
+}
+
+.form-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+
+fieldset {
+    grid-column: span 2;
+    background-color: #fafcfd;
+    border: 1px solid #e2eef2;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+
+label {
+    font-size: 0.85rem;
+    color: #6b7c86;
+    font-weight: 500;
+}
+
+
+input,
+textarea {
+    background-color: #ffffff;
+    border: 1px solid #dbe6eb;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+}
+
+
+input:focus,
+textarea:focus {
+    border-color: #3fa9f5;
+    box-shadow: 0 0 0 3px rgba(63,169,245,0.15);
+}
+
+/************************************************************
+ * BOTONES
+ ************************************************************/
+.botones {
+    grid-column: span 2;
+    justify-content: flex-end;
+}
+
+/* Botón principal */
+button {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* Guardar */
+#btnGuardar {
+    background-color: #3fa9f5;
+    color: white;
+    border-radius: 30px;
+    padding: 12px 26px;
+}
+
+/* Actualizar */
+#btnActualizar {
+    background-color: #8e9aa3;
+    border-radius: 30px;
+    padding: 12px 26px;
+}
+
+/* Hover botones */
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Botón deshabilitado */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/************************************************************
+ * MENSAJES DE ERROR
+ ************************************************************/
+#mensajesError {
+    grid-column: span 2;
+    background-color: #fff5f5;
+    border-left: 5px solid #e74c3c;
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: #c0392b;
+}
+
+/* Animación de error */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+/************************************************************
+ * TABLA DE CITAS
+ ************************************************************/
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+thead {
+    background-color: #0f7c7c;
+    color: white;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+    background-color: #f1fafa;
+}
+
+/* Botones dentro de la tabla */
+td button {
+    margin: 3px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 15px;
+}
+
+td button:first-child {
+    background-color: #3498db;
+    color: white;
+}
+
+td button:last-child {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/************************************************************
+ * FILA "DATO VACÍO"
+ ************************************************************/
+#filaVacia td {
+    font-style: italic;
+    color: #777;
+    padding: 20px;
+}
+
+/************************************************************
+ * PIE DE PÁGINA
+ ************************************************************/
+footer {
+    background-color: #0f7c7c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 60px;
+    font-size: 0.9rem;
+}
